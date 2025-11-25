@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Disease Risk Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --background-color: #f8f9fa;
+            --form-bg-color: #ffffff;
+            --text-color: #333333;
+            --input-bg-color: #f1f1f1;
+            --border-color: #ccc;
+            --hover-color: #1f76f8;
+            --button-hover-bg: #2980b9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background-color: var(--form-bg-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+
+        .left-side {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 40px;
+    flex: 1;
+    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    position: relative;
+    flex-direction: column;
+}
+
+.intro-text {
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #f1f1f1;
+}
+
+.left-side h2 {
+    margin-top: 30px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #f1f1f1;
+}
+
+.left-side ul {
+    list-style-type: none;
+    margin-top: 15px;
+}
+
+.left-side ul li {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #f1f1f1;
+}
+
+.left-side ul li strong {
+    color: var(--secondary-color);
+}
+
+.left-side img {
+    width: 80%;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+        .right-side {
+            flex: 2;
+            padding: 40px;
+            background-color: var(--form-bg-color);
+            border-left: 1px solid var(--border-color);
+        }
+
+        .right-side h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group .radio-container {
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: var(--input-bg-color);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .radio-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .radio-container input {
+            width: auto;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .button-container button {
+            padding: 12px 30px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .button-container #back {
+            background-color: #f1f1f1;
+            color: #333;
+        }
+
+        .button-container #back:hover {
+            background-color: var(--hover-color);
+            color: white;
+        }
+
+        .button-container #reset {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .button-container #reset:hover {
+            background-color: #e67e22;
+        }
+
+        .button-container #submit {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .button-container #submit:hover {
+            background-color: #27ae60;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 100%;
+            }
+
+            .left-side {
+                padding: 20px;
+            }
+
+            .right-side {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left side content -->
+        <div class="left-side">
+            <div>
+                <h1>LIVER</h1>
+                <img src="{{url_for('static',filename='img/liver_png.png')}}" alt="Liver Image">
+        
+                <!-- Additional Content -->
+                <p class="intro-text">
+                    The liver is a vital organ responsible for detoxification, protein synthesis, and the production of important biochemicals necessary for digestion. Maintaining liver health is essential for overall well-being.
+                </p>
+        
+                <h2>Common Liver Diseases</h2>
+                <ul>
+                    <li><strong>Cirrhosis:</strong> A condition where the liver becomes severely scarred due to chronic damage, often resulting from alcohol abuse or hepatitis.</li>
+                    <li><strong>Hepatitis:</strong> An inflammation of the liver, often caused by viral infections such as hepatitis A, B, or C.</li>
+                    <li><strong>Fatty Liver Disease:</strong> The accumulation of excess fat in the liver, often linked to obesity and poor diet.</li>
+                    <li><strong>Liver Cancer:</strong> A type of cancer that originates in the liver, often occurring due to cirrhosis or chronic hepatitis.</li>
+                </ul>
+        
+                <h2>Prevention Tips</h2>
+                <p>
+                    To maintain a healthy liver, it's important to adopt a balanced diet, stay hydrated, avoid excessive alcohol consumption, exercise regularly, and get vaccinated against hepatitis.
+                </p>
+        
+                
+            </div>
+        </div>
+        
+
+        <!-- Right side content (form) -->
+        <div class="right-side">
+            <form action="/liver_prediction" method="POST">
+                <h1>Liver Disease Risk Assessment</h1>
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input id="age" name="Age" type="number" placeholder="Enter your age" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-container">
+                        <label for="gender-male">
+                            <input id="gender-male" name="Gender" type="radio" value="1" required> Male
+                        </label>
+                        <label for="gender-female">
+                            <input id="gender-female" name="Gender" type="radio" value="0"> Female
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="total-bilirubin">Total Bilirubin</label>
+                    <input id="total-bilirubin" name="Total_Bilirubin" type="number" step="0.01" placeholder="Enter Total Bilirubin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="direct-bilirubin">Direct Bilirubin</label>
+                    <input id="direct-bilirubin" name="Direct_Bilirubin" type="number" step="0.01" placeholder="Enter Direct Bilirubin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alkaline-phosphatase">Alkaline Phosphatase</label>
+                    <input id="alkaline-phosphatase" name="Alkaline_Phosphatase" type="number" placeholder="Enter Alkaline Phosphatase" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamine-aminotransferase">Alamine Aminotransferase</label>
+                    <input id="alamine-aminotransferase" name="Alamine_Aminotransferase" type="number" placeholder="Enter Alamine Aminotransferase" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="aspartate-aminotransferase">Aspartate Aminotransferase</label>
+                    <input id="aspartate-aminotransferase" name="Aspartate_Aminotransferase" type="number" placeholder="Enter Aspartate Aminotransferase" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="total-proteins">Total Proteins</label>
+                    <input id="total-proteins" name="Total_Proteins" type="number" step="0.01" placeholder="Enter Total Proteins" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="albumin">Albumin</label>
+                    <input id="albumin" name="Albumin" type="number" step="0.01" placeholder="Enter Albumin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="albumin-globulin-ratio">Albumin and Globulin Ratio</label>
+                    <input id="albumin-globulin-ratio" name="Albumin_and_Globulin_Ratio" type="number" step="0.01" placeholder="Enter Albumin and Globulin Ratio" required>
+                </div>
+
+                <div class="button-container">
+                    <a href="/" style="text-decoration: none;">
+                        <button id="back" type="button">Back</button>
+                    </a>
+                    <button id="reset" type="reset">Reset</button>
+                    <button id="submit" type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

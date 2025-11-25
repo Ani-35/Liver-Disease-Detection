@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Therapiosite</title>
+    <link rel="stylesheet" href="fontawesome-5.5/css/all.min.css" />
+    <link href="{{url_for('static',filename='fontawesome-5.5/css/all.min.css')}}" rel="stylesheet">
+
+    <link rel="stylesheet" href="slick/slick.css">
+    <link href="{{url_for('static',filename='slick/slick.css')}}" rel="stylesheet">
+
+    <link rel="stylesheet" href="slick/slick-theme.css">
+    <link href="{{url_for('static',filename='slick/slick-theme.css')}}" rel="stylesheet">
+
+    <link rel="stylesheet" href="magnific-popup/magnific-popup.css">
+    <link href="{{url_for('static',filename='magnific-popup/magnific-popup.css')}}" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link href="{{url_for('static',filename='css/bootstrap.min.css')}}" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/tooplate-infinite-loop.css" />
+    <link href="{{url_for('static',filename='css/style.css')}}" rel="stylesheet">
+
+<!--
+Tooplate 2117 Infinite Loop
+https://www.tooplate.com/view/2117-infinite-loop
+-->
+
+  </head>
+  <body>
+    <div id="top">
+    <!-- Hero section -->
+    <section id="infinite" class="text-white tm-font-big tm-parallax">
+      <!-- Navigation -->
+      <nav class="navbar navbar-expand-md tm-navbar" id="tmNav">              
+        <div class="container">   
+          <div class="tm-next">
+              <a href="#infinite" class="navbar-brand">Therapiosite</a>
+          </div>             
+            
+          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fas fa-bars navbar-toggler-icon"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ml-auto">
+              <li class="nav-item">
+                  <a class="nav-link tm-nav-link active" >Home</a>
+              </li>
+             
+              <li class="nav-item" ID="loginBtn">
+                <a class="nav-link tm-nav-link" style="cursor: pointer;">LOG IN</a>
+            </li>  
+              <li class="nav-item">
+                  <a class="nav-link tm-nav-link" href="/register">REGISTER</a>
+              </li>
+                                
+            </ul>
+          </div>        
+        </div>
+      </nav>
+      
+      <div class="text-center tm-hero-text-container">
+        <div class="tm-hero-text-container-inner">
+            <h2 class="tm-hero-title">Therapiosite</h2>
+            <p class="tm-hero-subtitle">
+               liver disease interaction 
+
+            
+              <br>Liver injury can present in the setting of heart failure exacerbation
+              <br>Liver cirrhosis can cause arrhythmias and electrocardiographic changes
+            </p>
+        </div>        
+      </div>
+
+      <div class="tm-next tm-intro-next">
+        <a  class="text-center tm-down-arrow-link ">
+            <i class="fas fa-2x fa-arrow-down tm-down-arrow"> START</i>
+        </a>
+      </div>      
+    </section>
+    </div>
+
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2 style="color:white ;">Login</h2>
+          <form action="/verify_user" method="POST">
+              <input type="text" name="username" placeholder="Username" required>
+              <input type="password" name="password" placeholder="Password" required>
+              <button type="submit">Login</button>
+              <br>
+              <p style="color: rgba(255, 255, 255, 0.546);">new!go to register! <a href="/register" style="color: rgb(14, 0, 85);">Click Here,</a></p>
+
+          </form>
+      </div>
+  </div>
+
+  <style>
+      /* Basic page styling */
+      body {
+          font-family: Arial, sans-serif;
+          text-align: center;
+          margin: 0;
+          padding: 0;
+      }
+
+      /* Header */
+      header {
+          background-color: #2c3e50;
+          color: white;
+          padding: 15px;
+      }
+
+      /* Login Button */
+      #loginBtn {
+          cursor: pointer;
+      }
+
+      
+
+      /* Modal Background */
+      .modal {
+          display: none;
+          position: fixed;
+          z-index: 1;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(214, 214, 214, 0.604);
+      }
+
+      /* Modal Content */
+      .modal-content {
+          background-color: rgba(15, 15, 15, 0.433);
+          margin: 15% auto;
+          padding: 20px;
+          border-radius: 10px;
+          width: 300px;
+          text-align: center;
+      }
+
+      /* Close Button */
+      .close {
+          color: #020202;
+          float: right;
+          font-size: 28px;
+          font-weight: bold;
+          cursor: pointer;
+      }
+
+      .close:hover {
+          color: red;
+      }
+
+      /* Login Form */
+      input {
+          width: 90%;
+          padding: 10px;
+          margin: 10px 0;
+          border: 1px solid #1f0303;
+          background-color: rgba(255, 255, 255, 0.802); /* Background color */
+          border-radius: 5px;
+      }
+      input::placeholder{
+        color: rgba(0, 0, 0, 0.616);
+      }
+
+      button {
+          background-color: #27ae60;
+          color: rgba(255, 255, 255, 0.971);
+          padding: 10px;
+          border: none;
+          cursor: pointer;
+          width: 100%;
+          font-size: 16px;
+          border-radius: 5px;
+      }
+
+      button:hover {
+          background-color: #219150;
+      }
+
+  </style>
+
+  <script>
+      // Get modal and button elements
+      var modal = document.getElementById("loginModal");
+      var btn = document.getElementById("loginBtn");
+      var span = document.getElementsByClassName("close")[0];
+
+      // When the user clicks the login button, show the modal
+      btn.onclick = function() {
+          modal.style.display = "block";
+      }
+
+      // When the user clicks the close button, hide the modal
+      span.onclick = function() {
+          modal.style.display = "none";
+      }
+
+      // When the user clicks outside the modal, close it
+      window.onclick = function(event) {
+          if (event.target == modal) {
+              modal.style.display = "none";
+          }
+      }
+
+  </script>
+    
+
+  </body>
+</html>

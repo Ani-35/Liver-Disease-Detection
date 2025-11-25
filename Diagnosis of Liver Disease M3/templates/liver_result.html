@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liver Disease Risk Result</title>
+    <style>
+        /* General Body Styling */
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f3f5;
+            color: #2c3e50;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        
+        /* Header Styling */
+        header {
+            background: #1e2a47;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation Bar Styling */
+        nav {
+            background: #3a4e75;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            margin: 0 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        /* Main Container Styling */
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Result Section */
+        .result-message {
+            background-color: #ecf0f1;
+            border-left: 6px solid #3498db;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .result-message h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .result-message h2 {
+            font-size: 1.8rem;
+            margin: 10px 0;
+            color: #2980b9;
+        }
+        .result-message p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+
+        /* Suggestions Section */
+        .suggestions {
+            background-color: #ecf0f1;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 6px solid #1abc9c;
+        }
+        
+        .suggestions h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 20px;
+            font-size: 1.1rem;
+        }
+        ul li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        ul li:before {
+            
+            content: '➤';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #3498db;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #1e2a47;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .container {
+                width: 90%;
+                padding: 20px;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            .result-message h1 {
+                font-size: 1.5rem;
+            }
+            .result-message h2 {
+                font-size: 1.5rem;
+            }
+            .suggestions h3 {
+                font-size: 1.5rem;
+            }
+            ul li {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Liver Disease Risk Assessment Result</h1>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/form">Back</a>
+        <a href="#" style="color: #f39c12;">Risk Assessment</a>
+    </nav>
+
+    <div class="container">
+        <!-- Result Section -->
+        <div class="result-message">
+            <h1>Prediction: {{result}}</h1>
+            {% if result == "Yes" %}
+                <h2 style="color: #e74c3c;">High Risk of Liver Disease</h2>
+                <p>Based on your results, you are at high risk of liver disease. It is important to seek medical attention as soon as possible.</p>
+            {% elif result == "No" %}
+                <h2 style="color: #2ecc71;">Low Risk of Liver Disease</h2>
+                <p>Great news! Based on your results, you are at low risk of liver disease. However, it’s always important to maintain a healthy lifestyle and get regular checkups.</p>
+            {% else %}
+                <h2>Unable to Determine Risk</h2>
+                <p>There was an issue processing your results. Please try again later or consult with a healthcare provider.</p>
+            {% endif %}
+        </div>
+
+        <!-- Suggestions Section -->
+        <div class="suggestions" >
+            {% if result == "Yes" %}
+                <h3>Suggestions for Preventing Liver Disease</h3>
+                <ul>
+                    <li><strong>Follow a healthy diet:</strong> Limit fat and sugar intake. Eat foods rich in fiber, such as fruits, vegetables, and whole grains.</li>
+                    <li><strong>Limit alcohol consumption:</strong> Excessive alcohol can damage the liver. Limit your intake or avoid alcohol completely.</li>
+                    <li><strong>Exercise regularly:</strong> Aiming for 150 minutes of moderate activity per week can help support liver health.</li>
+                    <li><strong>Maintain a healthy weight:</strong> Obesity is a risk factor for liver disease, so aim to stay within a healthy weight range.</li>
+                    <li><strong>Get vaccinated:</strong> Consider vaccines for hepatitis A and B to reduce the risk of liver infections.</li>
+                    <li><strong>Avoid toxins:</strong> Limit exposure to harmful chemicals and avoid sharing needles or engaging in risky behaviors.</li>
+                    <li><strong>Regular checkups:</strong> Monitor liver function with regular blood tests and screenings to catch any issues early.</li>
+                    <li><strong>Consult a healthcare provider:</strong> Speak with a doctor to develop a personalized health plan and treatment if necessary.</li>
+                </ul>
+            {% elif result == "No" %}
+                <h3>General Health Tips for Liver Health</h3>
+                <ul>
+                    <li><strong>Eat a balanced diet:</strong> Include more vegetables, fruits, lean proteins, and whole grains to keep your liver healthy.</li>
+                    <li><strong>Stay active:</strong> Regular physical activity helps maintain a healthy weight and reduces liver strain.</li>
+                    <li><strong>Hydrate properly:</strong> Drink plenty of water and avoid sugary drinks to support your liver function.</li>
+                    <li><strong>Limit alcohol:</strong> Even with low risk, it's wise to limit alcohol intake to avoid unnecessary stress on your liver.</li>
+                    <li><strong>Regular screenings:</strong> Continue regular health checkups, including liver function tests, to catch any problems early.</li>
+                    <li><strong>Manage stress:</strong> High stress levels can impact liver health, so try practicing relaxation techniques like meditation or yoga.</li>
+                    <li><strong>Get enough sleep:</strong> Ensure 7-8 hours of sleep each night to help your liver recover and function optimally.</li>
+                </ul>
+            {% endif %}
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Liver Disease Risk Assessment. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
